@@ -21,11 +21,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 1
+      - name: Download source (tarball, no git needed)
+        run: |
+          curl -fsSL "https://github.com/${{ github.repository }}/archive/refs/heads/${{ github.ref_name }}.tar.gz" | tar xz --strip-components=1
 
       - name: Enable and configure Pages
         uses: actions/configure-pages@v5
