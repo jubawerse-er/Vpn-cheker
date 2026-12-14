@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPN Check – Erkenne &amp; bewerte dein VPN</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>🛡️ VPN Check</h1>
+      <p class="subtitle">Erkennt, ob du ein VPN nutzt, bewertet seine Qualität und empfiehlt bei Bedarf die beste Preis-Leistungs-Alternative.</p>
+    </header>
+
+    <section id="status-card" class="card status-card">
+      <div class="status-icon" id="status-icon">⏳</div>
+      <div class="status-text">
+        <h2 id="status-title">Analyse läuft…</h2>
+        <p id="status-detail">Deine Verbindung wird geprüft.</p>
+      </div>
+    </section>
+
+    <section class="card" id="score-card">
+      <h2>Qualitäts-Score</h2>
+      <div class="score-wrap">
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle class="ring-fg" id="score-ring" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="score-value" id="score-value">–</div>
+        </div>
+        <p class="score-label" id="score-label">Score wird berechnet…</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Verbindungs-Details</h2>
+      <table class="detail-table">
+        <tr><td>Öffentliche IP</td><td id="d-ip">–</td></tr>
+        <tr><td>Anbieter / Organisation</td><td id="d-org">–</td></tr>
+        <tr><td>Standort (laut IP)</td><td id="d-loc">–</td></tr>
+        <tr><td>Deine Browser-Zeitzone</td><td id="d-tz-browser">–</td></tr>
+        <tr><td>Zeitzone (laut IP)</td><td id="d-tz-ip">–</td></tr>
+        <tr><td>Verbindungstyp</td><td id="d-type">–</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Einzelprüfungen</h2>
+      <ul class="check-list" id="check-list">
+        <li id="check-ipinfo"><span class="check-icon">⏳</span> IP-Informationen abrufen…</li>
+        <li id="check-webrtc"><span class="check-icon">⏳</span> WebRTC-Leak-Test…</li>
+        <li id="check-timezone"><span class="check-icon">⏳</span> Zeitzone-abgleich…</li>
+        <li id="check-speed"><span class="check-icon">⏳</span> Geschwindigkeitstest…</li>
+        <li id="check-latency"><span class="check-icon">⏳</span> Latenzmessung…</li>
+      </ul>
+    </section>
+
+    <section class="card recommendation" id="recommendation-card" hidden>
+      <h2>💡 Empfehlung</h2>
+      <div id="recommendation-body"></div>
+      <h3>Top Preis-Leistungs-VPNs</h3>
+      <table class="vpn-table" id="vpn-table">
+        <thead>
+          <tr><th>VPN</th><th>ca. Preis/Monat*</th><th>Geräte</th><th>Features</th><th>Wert</th></tr>
+        </thead>
+        <tbody id="vpn-table-body"></tbody>
+      </table>
+      <p class="disclaimer">* Richtwerte für den längsten Vertragszeitraum, Stand der Daten im Code – Preise ändern sich häufig, bitte beim Anbieter prüfen.</p>
+    </section>
+
+    <section class="card disclaimer-card">
+      <h2>⚠️ Grenzen dieser Prüfung</h2>
+      <p>
+        Ein Browser kann nicht alles messen: Ein DNS-Leak-Test und ein Kill-Switch-Test
+        sind hier nicht möglich, da dies spezielle Server bzw. das Trennen der Verbindung
+        erfordert. Der VPN-Nachweis basiert auf Heuristiken (Anbieter-/Rechenzentrum-Erkennung
+        und Zeitzone) – ein fehlender Nachweis heißt nicht mit 100 % Sicherheit, dass kein VPN
+        aktiv ist. Für den kompletten Test nutze zusätzlich z. B. browserleaks.com oder
+        dnsleaktest.com.
+      </p>
+    </section>
+
+    <footer>
+      <p>Alle Prüfungen laufen direkt in deinem Browser. Es werden nur anonyme Anfragen an öffentliche IP-/Speed-Test-APIs gesendet.</p>
+    </footer>
+  </main>
+
+  <script src="vpn-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
